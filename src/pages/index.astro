@@ -1,11 +1,325 @@
 ---
-import Welcome from '../components/Welcome.astro';
 import Layout from '../layouts/Layout.astro';
-
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
 ---
 
-<Layout>
-	<Welcome />
+<Layout
+  title="Pooria Nek — Engineering & Technology"
+  description="A technical space for engineering, software, embedded systems, and ideas."
+  lang="en"
+>
+  <header class="header">
+    <a class="brand" href="/">POORIA<span>NEK.</span></a>
+
+    <nav class="header-nav" aria-label="Main navigation">
+      <a href="#sections">Explore</a>
+      <a href="#about">About</a>
+      <a class="language" href="/fa/">FA ↗</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-meta">
+        <span>INDEPENDENT ENGINEERING SPACE</span>
+        <span>EST. 2026</span>
+      </div>
+
+      <h1>
+        THINK.<br />
+        BUILD.<br />
+        <span>UNDERSTAND.</span>
+      </h1>
+
+      <div class="hero-bottom">
+        <p>
+          Exploring the intersection of engineering, software,
+          hardware, and creative problem solving.
+        </p>
+
+        <a href="#sections" class="explore-link">
+          EXPLORE THE SPACE <span>↓</span>
+        </a>
+      </div>
+
+      <div class="hero-index">01 / 04</div>
+    </section>
+
+    <section class="sections" id="sections">
+      <div class="section-heading">
+        <span>WHAT YOU WILL FIND HERE</span>
+        <span>01 — 04</span>
+      </div>
+
+      <a class="section-card" href="/blog/">
+        <span class="card-number">01</span>
+        <div class="card-content">
+          <h2>Blog</h2>
+          <p>Articles, technical insights, and ideas.</p>
+        </div>
+        <span class="card-arrow">↗</span>
+      </a>
+
+      <a class="section-card" href="/projects/">
+        <span class="card-number">02</span>
+        <div class="card-content">
+          <h2>Projects</h2>
+          <p>Experiments, engineering work, and things built.</p>
+        </div>
+        <span class="card-arrow">↗</span>
+      </a>
+
+      <a class="section-card" href="/docs/">
+        <span class="card-number">03</span>
+        <div class="card-content">
+          <h2>Documentation</h2>
+          <p>Technical guides, references, and knowledge.</p>
+        </div>
+        <span class="card-arrow">↗</span>
+      </a>
+
+      <a class="section-card" href="/firmware/">
+        <span class="card-number">04</span>
+        <div class="card-content">
+          <h2>Firmware</h2>
+          <p>Firmware releases, updates, and downloads.</p>
+        </div>
+        <span class="card-arrow">↗</span>
+      </a>
+    </section>
+
+    <section class="about" id="about">
+      <span class="about-label">A NOTE ABOUT THIS SPACE</span>
+      <p>
+        A place to document the process of learning,
+        engineering, building, and sharing knowledge.
+      </p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>POORIA NEK © 2026</span>
+    <span>BUILT WITH CURIOSITY.</span>
+    <a href="#top">BACK TO TOP ↑</a>
+  </footer>
 </Layout>
+
+<style>
+  .header {
+    min-height: 76px;
+    padding: 0 var(--page-padding);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: var(--border-width) solid var(--border-color);
+  }
+
+  .brand {
+    font-size: 21px;
+    font-weight: 700;
+    letter-spacing: -1.5px;
+  }
+
+  .brand span {
+    color: var(--color-signal);
+  }
+
+  .header-nav {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+    font-size: 13px;
+    font-weight: 600;
+  }
+
+  .language {
+    padding: 9px 13px;
+    border: 1px solid var(--color-ink);
+  }
+
+  .hero {
+    min-height: 610px;
+    padding: 30px var(--page-padding) 36px;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    border-bottom: var(--border-width) solid var(--border-color);
+  }
+
+  .hero-meta,
+  .section-heading {
+    display: flex;
+    justify-content: space-between;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.08em;
+  }
+
+  .hero h1 {
+    margin: 65px 0 45px;
+    font-size: clamp(64px, 12vw, 160px);
+    line-height: 0.82;
+    letter-spacing: -0.09em;
+    font-weight: 700;
+  }
+
+  .hero h1 span {
+    color: var(--color-signal);
+  }
+
+  .hero-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    gap: 24px;
+  }
+
+  .hero-bottom p {
+    max-width: 390px;
+    margin: 0;
+    font-size: 16px;
+    line-height: 1.7;
+  }
+
+  .explore-link {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 700;
+  }
+
+  .explore-link span {
+    margin-left: 12px;
+    color: var(--color-signal);
+    font-size: 18px;
+  }
+
+  .hero-index {
+    position: absolute;
+    right: var(--page-padding);
+    top: 50%;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    writing-mode: vertical-rl;
+  }
+
+  .sections {
+    padding: 70px var(--page-padding);
+  }
+
+  .section-heading {
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--color-ink);
+  }
+
+  .section-card {
+    min-height: 145px;
+    display: grid;
+    grid-template-columns: 70px 1fr 40px;
+    align-items: center;
+    border-bottom: 1px solid var(--color-ink);
+    transition: background 180ms ease, padding 180ms ease;
+  }
+
+  .section-card:hover {
+    background: var(--color-signal);
+    padding-inline: 16px;
+  }
+
+  .card-number {
+    font-family: var(--font-mono);
+    font-size: 12px;
+  }
+
+  .card-content h2 {
+    margin: 0;
+    font-size: clamp(28px, 4vw, 48px);
+    letter-spacing: -0.06em;
+  }
+
+  .card-content p {
+    margin: 7px 0 0;
+    color: var(--color-steel);
+    font-size: 13px;
+  }
+
+  .card-arrow {
+    font-size: 26px;
+    text-align: right;
+  }
+
+  .about {
+    padding: 75px var(--page-padding);
+    background: var(--color-ink);
+    color: var(--color-paper);
+  }
+
+  .about-label {
+    color: var(--color-signal);
+    font-family: var(--font-mono);
+    font-size: 10px;
+  }
+
+  .about p {
+    max-width: 850px;
+    margin: 35px 0 0;
+    font-size: clamp(28px, 5vw, 58px);
+    line-height: 1.15;
+    letter-spacing: -0.05em;
+  }
+
+  .footer {
+    min-height: 75px;
+    padding: 20px var(--page-padding);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    font-family: var(--font-mono);
+    font-size: 10px;
+  }
+
+  @media (max-width: 640px) {
+    .header {
+      min-height: 65px;
+    }
+
+    .header-nav {
+      gap: 16px;
+      font-size: 11px;
+    }
+
+    .hero {
+      min-height: 540px;
+    }
+
+    .hero h1 {
+      font-size: clamp(58px, 15vw, 95px);
+      letter-spacing: -0.08em;
+    }
+
+    .hero-bottom {
+      align-items: start;
+      flex-direction: column;
+    }
+
+    .hero-bottom p {
+      max-width: 300px;
+      font-size: 14px;
+    }
+
+    .section-card {
+      min-height: 120px;
+      grid-template-columns: 40px 1fr 25px;
+    }
+
+    .card-content p {
+      max-width: 230px;
+      line-height: 1.5;
+    }
+
+    .footer {
+      align-items: start;
+      flex-direction: column;
+    }
+  }
+</style>
