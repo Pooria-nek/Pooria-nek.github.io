@@ -1,0 +1,294 @@
+---
+import Layout from '../../layouts/Layout.astro';
+---
+
+<Layout
+  title="پوریا نک — مهندسی و فناوری"
+  description="فضایی برای مهندسی، نرم‌افزار، سیستم‌های نهفته و ایده‌ها."
+  lang="fa"
+>
+  <header class="header">
+    <a class="brand" href="/fa/">POORIA<span>NEK.</span></a>
+
+    <nav>
+      <a href="#sections">بخش‌ها</a>
+      <a href="#about">درباره</a>
+      <a class="language" href="/">EN ↗</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-meta">
+        <span>فضای مستقل مهندسی</span>
+        <span>تأسیس ۱۴۰۵</span>
+      </div>
+
+      <h1>
+        فکر کن.<br />
+        بساز.<br />
+        <span>درک کن.</span>
+      </h1>
+
+      <div class="hero-bottom">
+        <p>
+          کاوشی در نقطه تلاقی مهندسی، نرم‌افزار، سخت‌افزار
+          و حل خلاقانه مسائل.
+        </p>
+
+        <a href="#sections" class="explore-link">
+          کشف بخش‌ها ↓
+        </a>
+      </div>
+    </section>
+
+    <section class="sections" id="sections">
+      <div class="section-heading">
+        <span>در اینجا چه چیزی پیدا می‌کنید؟</span>
+        <span>۰۱ — ۰۴</span>
+      </div>
+
+      <a class="section-card" href="/fa/blog/">
+        <span class="card-number">۰۱</span>
+        <div class="card-content">
+          <h2>وبلاگ</h2>
+          <p>مقالات، دیدگاه‌های فنی و ایده‌ها.</p>
+        </div>
+        <span class="card-arrow">↖</span>
+      </a>
+
+      <a class="section-card" href="/fa/projects/">
+        <span class="card-number">۰۲</span>
+        <div class="card-content">
+          <h2>پروژه‌ها</h2>
+          <p>آزمایش‌ها، فعالیت‌های مهندسی و ساخته‌ها.</p>
+        </div>
+        <span class="card-arrow">↖</span>
+      </a>
+
+      <a class="section-card" href="/fa/docs/">
+        <span class="card-number">۰۳</span>
+        <div class="card-content">
+          <h2>مستندات</h2>
+          <p>راهنماهای فنی، مراجع و دانش مستندشده.</p>
+        </div>
+        <span class="card-arrow">↖</span>
+      </a>
+
+      <a class="section-card" href="/fa/firmware/">
+        <span class="card-number">۰۴</span>
+        <div class="card-content">
+          <h2>فریمور</h2>
+          <p>نسخه‌ها، به‌روزرسانی‌ها و فایل‌های قابل دریافت.</p>
+        </div>
+        <span class="card-arrow">↖</span>
+      </a>
+    </section>
+
+    <section class="about" id="about">
+      <span class="about-label">درباره این فضا</span>
+      <p>
+        جایی برای ثبت مسیر یادگیری، مهندسی، ساختن
+        و به‌اشتراک‌گذاری دانش.
+      </p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>POORIA NEK © ۱۴۰۵</span>
+    <span>ساخته‌شده با کنجکاوی.</span>
+    <a href="#">بازگشت به بالا ↑</a>
+  </footer>
+</Layout>
+
+<style>
+  .header {
+    min-height: 76px;
+    padding: 0 var(--page-padding);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--color-ink);
+  }
+
+  .brand {
+    direction: ltr;
+    font-family: var(--font-en);
+    font-size: 21px;
+    font-weight: 700;
+    letter-spacing: -1.5px;
+  }
+
+  .brand span {
+    color: var(--color-signal);
+  }
+
+  nav {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    font-size: 13px;
+    font-weight: 600;
+  }
+
+  .language {
+    direction: ltr;
+    padding: 9px 13px;
+    border: 1px solid var(--color-ink);
+  }
+
+  .hero {
+    min-height: 610px;
+    padding: 30px var(--page-padding) 36px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--color-ink);
+  }
+
+  .hero-meta,
+  .section-heading {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+  }
+
+  .hero h1 {
+    margin: 65px 0 45px;
+    font-size: clamp(64px, 12vw, 150px);
+    line-height: 1.15;
+    letter-spacing: -0.06em;
+    font-weight: 800;
+  }
+
+  .hero h1 span {
+    color: var(--color-signal);
+  }
+
+  .hero-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    gap: 24px;
+  }
+
+  .hero-bottom p {
+    max-width: 420px;
+    margin: 0;
+    font-size: 16px;
+    line-height: 2;
+  }
+
+  .explore-link {
+    font-size: 12px;
+    font-weight: 700;
+  }
+
+  .sections {
+    padding: 70px var(--page-padding);
+  }
+
+  .section-heading {
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--color-ink);
+  }
+
+  .section-card {
+    min-height: 145px;
+    display: grid;
+    grid-template-columns: 70px 1fr 40px;
+    align-items: center;
+    border-bottom: 1px solid var(--color-ink);
+    transition: background 180ms ease, padding 180ms ease;
+  }
+
+  .section-card:hover {
+    background: var(--color-signal);
+    padding-inline: 16px;
+  }
+
+  .card-number {
+    font-family: var(--font-mono);
+    font-size: 12px;
+  }
+
+  .card-content h2 {
+    margin: 0;
+    font-size: clamp(28px, 4vw, 48px);
+    font-weight: 700;
+  }
+
+  .card-content p {
+    margin: 7px 0 0;
+    color: var(--color-steel);
+    font-size: 13px;
+  }
+
+  .card-arrow {
+    font-size: 26px;
+    text-align: left;
+  }
+
+  .about {
+    padding: 75px var(--page-padding);
+    background: var(--color-ink);
+    color: var(--color-paper);
+  }
+
+  .about-label {
+    color: var(--color-signal);
+    font-size: 11px;
+  }
+
+  .about p {
+    max-width: 850px;
+    margin: 35px 0 0;
+    font-size: clamp(28px, 5vw, 58px);
+    line-height: 1.6;
+    font-weight: 600;
+  }
+
+  .footer {
+    min-height: 75px;
+    padding: 20px var(--page-padding);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    font-size: 11px;
+  }
+
+  @media (max-width: 640px) {
+    .header {
+      min-height: 65px;
+    }
+
+    nav {
+      gap: 14px;
+      font-size: 11px;
+    }
+
+    .hero {
+      min-height: 540px;
+    }
+
+    .hero h1 {
+      font-size: clamp(58px, 15vw, 95px);
+    }
+
+    .hero-bottom {
+      align-items: start;
+      flex-direction: column;
+    }
+
+    .section-card {
+      min-height: 120px;
+      grid-template-columns: 40px 1fr 25px;
+    }
+
+    .footer {
+      align-items: start;
+      flex-direction: column;
+    }
+  }
+</style>
