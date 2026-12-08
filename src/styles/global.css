@@ -2,7 +2,6 @@
 @import '@fontsource-variable/vazirmatn';
 @import '@fontsource-variable/jetbrains-mono';
 
-
 :root {
   /* Light theme */
   color-scheme: light;
@@ -14,7 +13,7 @@
   --color-orange: #E85D3F;
   --color-border: #D8D5CC;
 
-  --color-background: var(--color-background);
+  --color-background: var(--color-paper);
   --color-surface: #FFFFFF;
   --color-text: var(--color-ink);
   --color-muted: var(--color-steel);
@@ -41,7 +40,7 @@ html[data-theme='dark'] {
   --color-orange: #FF795C;
   --color-border: #393A36;
 
-  --color-background: var(--color-background);
+  --color-background: var(--color-paper);
   --color-surface: #242522;
   --color-text: var(--color-ink);
   --color-muted: var(--color-steel);
@@ -61,7 +60,7 @@ html[data-theme='dark'] {
     --color-orange: #FF795C;
     --color-border: #393A36;
 
-    --color-background: var(--color-background);
+    --color-background: var(--color-paper);
     --color-surface: #242522;
     --color-text: var(--color-ink);
     --color-muted: var(--color-steel);
@@ -69,7 +68,6 @@ html[data-theme='dark'] {
     --border-color: var(--color-border);
   }
 }
-
 
 * {
   box-sizing: border-box;
@@ -148,4 +146,3 @@ svg {
   background: var(--color-signal);
   color: #171717;
 }
-
