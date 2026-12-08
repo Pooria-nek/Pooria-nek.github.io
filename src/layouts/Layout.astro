@@ -12,6 +12,55 @@ const dir = lang === 'fa' ? 'rtl' : 'ltr';
 
 <!doctype html>
 <html lang={lang} dir={dir}>
+
+  <script is:inline>
+    (() => {
+      const savedTheme = localStorage.getItem('theme') || 'system';
+
+      if (savedTheme === 'light' || savedTheme === 'dark') {
+        document.documentElement.dataset.theme = savedTheme;
+      } else {
+        document.documentElement.removeAttribute('data-theme');
+      }
+    })();
+  </script>
+
+  <script>
+    const button = document.querySelector('#theme-toggle');
+    const icon = document.querySelector('#theme-icon');
+
+    const themes = ['system', 'light', 'dark'];
+    const icons = {
+      system: '◐',
+      light: '☀',
+      dark: '☾',
+    };
+
+    function updateTheme(theme) {
+      if (theme === 'system') {
+        document.documentElement.removeAttribute('data-theme');
+      } else {
+        document.documentElement.dataset.theme = theme;
+      }
+
+      localStorage.setItem('theme', theme);
+
+      icon.textContent = icons[theme];
+      button.title = `Theme: ${theme}`;
+      button.setAttribute('aria-label', `Current theme: ${theme}. Click to change.`);
+    }
+
+    let currentTheme = localStorage.getItem('theme') || 'system';
+
+    updateTheme(currentTheme);
+
+    button.addEventListener('click', () => {
+      const nextIndex = (themes.indexOf(currentTheme) + 1) % themes.length;
+      currentTheme = themes[nextIndex];
+      updateTheme(currentTheme);
+    });
+  </script>
+
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />

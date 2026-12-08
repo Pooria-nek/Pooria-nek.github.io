@@ -1,0 +1,513 @@
+
+---
+import Layout from '../../../layouts/Layout.astro';
+---
+
+<Layout
+  title="ESP32 Firmware Updater — Pooria Nek"
+  description="Connect and update ESP32 devices through USB."
+  lang="en"
+>
+  <main class="updater">
+    <header class="topbar">
+      <a class="brand" href="/">POORIA NEK<span>.</span></a>
+      <a class="back-link" href="/firmware/">← ALL DEVICES</a>
+    </header>
+
+    <section class="page-heading">
+      <p class="eyebrow">FIRMWARE / DEVICE 001</p>
+      <h1>ESP32<span>.</span></h1>
+      <p class="description">
+        Connect your ESP32 device to check its bootloader status and install firmware updates.
+      </p>
+    </section>
+
+    <section class="workspace">
+      <div class="panel connection-panel">
+        <div class="panel-heading">
+          <span>01 / DEVICE CONNECTION</span>
+          <span class="status" id="connection-status">NOT CONNECTED</span>
+        </div>
+
+        <div class="connection-content">
+          <div>
+            <p class="field-label">TARGET DEVICE</p>
+            <h2 id="chip-name">ESP32</h2>
+            <p class="muted" id="chip-details">
+              Waiting for USB connection
+            </p>
+          </div>
+
+          <div class="connection-icon">USB</div>
+        </div>
+
+        <div class="connection-actions">
+          <button id="connect-btn" class="primary-button">
+            CONNECT DEVICE <span>↗</span>
+          </button>
+
+          <button id="disconnect-btn" class="secondary-button" hidden>
+            DISCONNECT
+          </button>
+        </div>
+
+        <p class="connection-hint" id="connection-hint">
+          Connect your ESP32 board using a USB data cable.
+        </p>
+      </div>
+
+      <div class="panel firmware-panel">
+        <div class="panel-heading">
+          <span>02 / FIRMWARE RELEASE</span>
+          <span class="release-status">NOT CONFIGURED</span>
+        </div>
+
+        <div class="release-content">
+          <div>
+            <p class="field-label">LATEST VERSION</p>
+            <h2>—</h2>
+            <p class="muted">No firmware release configured yet.</p>
+          </div>
+
+          <div class="release-file">
+            <span class="file-icon">BIN</span>
+            <span>firmware.bin</span>
+          </div>
+        </div>
+
+        <button class="update-button" disabled>
+          UPDATE FIRMWARE <span>↗</span>
+        </button>
+
+        <p class="connection-hint">
+          Firmware release information will appear here once configured.
+        </p>
+      </div>
+    </section>
+
+    <section class="console-panel">
+      <div class="panel-heading">
+        <span>03 / SERIAL CONSOLE</span>
+        <button id="clear-log" class="clear-button">CLEAR LOG</button>
+      </div>
+
+      <div class="console" id="serial-log" aria-live="polite">
+        <p class="log-muted">Firmware updater initialized.</p>
+        <p class="log-muted">Waiting for device connection...</p>
+      </div>
+    </section>
+
+    <footer>
+      <span>POORIA NEK — FIRMWARE PORTAL</span>
+      <span>ESP32 / ESPTOOL-JS</span>
+    </footer>
+  </main>
+</Layout>
+
+<script>
+  import { ESPLoader, Transport } from 'esptool-js';
+
+  const connectButton = document.querySelector<HTMLButtonElement>('#connect-btn')!;
+  const disconnectButton = document.querySelector<HTMLButtonElement>('#disconnect-btn')!;
+  const clearButton = document.querySelector<HTMLButtonElement>('#clear-log')!;
+
+  const statusElement = document.querySelector<HTMLElement>('#connection-status')!;
+  const chipNameElement = document.querySelector<HTMLElement>('#chip-name')!;
+  const chipDetailsElement = document.querySelector<HTMLElement>('#chip-details')!;
+  const hintElement = document.querySelector<HTMLElement>('#connection-hint')!;
+  const logElement = document.querySelector<HTMLElement>('#serial-log')!;
+
+  let transport: Transport | null = null;
+  let loader: ESPLoader | null = null;
+
+  function log(message: string, type = 'normal') {
+    const line = document.createElement('p');
+    line.className = `log-${type}`;
+    line.textContent = `[${new Date().toLocaleTimeString()}] ${message}`;
+
+    logElement.appendChild(line);
+    logElement.scrollTop = logElement.scrollHeight;
+  }
+
+  function setStatus(status: string, connected = false) {
+    statusElement.textContent = status;
+    statusElement.classList.toggle('connected', connected);
+  }
+
+  connectButton.addEventListener('click', async () => {
+    if (!('serial' in navigator)) {
+      log('Web Serial API is not supported by this browser.', 'error');
+      hintElement.textContent = 'Use Chrome or Edge on desktop.';
+      return;
+    }
+
+    connectButton.disabled = true;
+    connectButton.textContent = 'CONNECTING...';
+    setStatus('CONNECTING');
+
+    try {
+      log('Requesting USB serial port...');
+
+      const port = await navigator.serial.requestPort();
+
+      log('USB port selected.');
+
+      transport = new Transport(port);
+
+      const terminal = {
+        clean() {
+          logElement.innerHTML = '';
+        },
+        writeLine(data: string) {
+          log(data);
+        },
+        write(data: string) {
+          logElement.appendChild(document.createTextNode(data));
+          logElement.scrollTop = logElement.scrollHeight;
+        },
+      };
+
+      loader = new ESPLoader({
+        transport,
+        baudrate: 115200,
+        terminal,
+      });
+
+      log('Initializing ESP32 bootloader...');
+      const chip = await loader.main();
+
+      chipNameElement.textContent = chip || 'ESP32';
+      chipDetailsElement.textContent = 'Bootloader communication established.';
+
+      setStatus('CONNECTED', true);
+      hintElement.textContent = 'ESP32 successfully detected.';
+
+      connectButton.hidden = true;
+      disconnectButton.hidden = false;
+
+      log(`Device detected: ${chip}`, 'success');
+      log('Bootloader connection established.', 'success');
+    } catch (error) {
+      log(
+        error instanceof Error ? error.message : String(error),
+        'error',
+      );
+
+      setStatus('CONNECTION FAILED');
+      chipDetailsElement.textContent = 'Device detection failed.';
+      hintElement.textContent =
+        'Check your USB cable, drivers, and bootloader mode.';
+
+      if (transport) {
+        try {
+          await transport.disconnect();
+        } catch {
+          // Ignore cleanup errors.
+        }
+      }
+
+      transport = null;
+      loader = null;
+    } finally {
+      connectButton.disabled = false;
+      connectButton.innerHTML = 'CONNECT DEVICE <span>↗</span>';
+    }
+  });
+
+  disconnectButton.addEventListener('click', async () => {
+    disconnectButton.disabled = true;
+
+    try {
+      if (transport) {
+        await transport.disconnect();
+      }
+
+      log('Device disconnected.');
+
+      transport = null;
+      loader = null;
+
+      setStatus('NOT CONNECTED');
+      chipNameElement.textContent = 'ESP32';
+      chipDetailsElement.textContent = 'Waiting for USB connection';
+      hintElement.textContent = 'Connect your ESP32 board using a USB data cable.';
+
+      connectButton.hidden = false;
+      disconnectButton.hidden = true;
+    } catch (error) {
+      log(
+        error instanceof Error ? error.message : String(error),
+        'error',
+      );
+    } finally {
+      disconnectButton.disabled = false;
+    }
+  });
+
+  clearButton.addEventListener('click', () => {
+    logElement.innerHTML = '';
+    log('Console cleared.');
+  });
+</script>
+
+<style>
+  .updater {
+    --ink: #111111;
+    --paper: #F5F3EE;
+    --signal: #FF5A36;
+    min-height: 100vh;
+    padding: 0 5%;
+    color: var(--ink);
+  }
+
+  .topbar {
+    height: 84px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--ink);
+  }
+
+  .brand {
+    font-size: 17px;
+    font-weight: 700;
+    letter-spacing: -0.7px;
+  }
+
+  .brand span,
+  .page-heading h1 span {
+    color: var(--signal);
+  }
+
+  .back-link,
+  .eyebrow,
+  .panel-heading,
+  .field-label,
+  .connection-icon,
+  .release-file,
+  .connection-hint,
+  footer,
+  .clear-button {
+    font-family: var(--font-mono);
+    font-size: 11px;
+  }
+
+  .page-heading {
+    padding: 75px 0 55px;
+  }
+
+  .eyebrow {
+    margin-bottom: 22px;
+  }
+
+  .page-heading h1 {
+    margin: 0;
+    font-size: clamp(64px, 11vw, 125px);
+    line-height: 0.9;
+    letter-spacing: -0.09em;
+  }
+
+  .description {
+    max-width: 500px;
+    margin-top: 25px;
+    color: #666;
+    line-height: 1.7;
+  }
+
+  .workspace {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+  }
+
+  .panel,
+  .console-panel {
+    border: 1px solid var(--ink);
+    padding: 24px;
+  }
+
+  .panel-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 18px;
+    border-bottom: 1px solid var(--ink);
+  }
+
+  .status,
+  .release-status {
+    color: #777;
+    font-size: 10px;
+  }
+
+  .status.connected {
+    color: #27804A;
+  }
+
+  .connection-content,
+  .release-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 145px;
+  }
+
+  .field-label {
+    color: #777;
+  }
+
+  .connection-content h2,
+  .release-content h2 {
+    margin: 10px 0 4px;
+    font-size: 30px;
+    letter-spacing: -1px;
+  }
+
+  .muted {
+    margin: 0;
+    color: #777;
+    font-size: 12px;
+  }
+
+  .connection-icon {
+    border: 1px solid var(--ink);
+    padding: 16px;
+  }
+
+  .release-file {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .file-icon {
+    padding: 9px;
+    background: var(--ink);
+    color: var(--paper);
+  }
+
+  button {
+    cursor: pointer;
+  }
+
+  button:disabled {
+    cursor: not-allowed;
+    opacity: 0.4;
+  }
+
+  .connection-actions {
+    display: flex;
+    gap: 10px;
+  }
+
+  .primary-button,
+  .secondary-button,
+  .update-button {
+    width: 100%;
+    min-height: 52px;
+    border: 1px solid var(--ink);
+    padding: 14px 18px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .primary-button,
+  .update-button {
+    background: var(--ink);
+    color: var(--paper);
+  }
+
+  .primary-button:hover:not(:disabled),
+  .update-button:hover:not(:disabled) {
+    background: var(--signal);
+    color: var(--ink);
+  }
+
+  .secondary-button {
+    background: transparent;
+    width: auto;
+  }
+
+  .secondary-button[hidden] {
+    display: none;
+  }
+
+  .connection-hint {
+    color: #777;
+    line-height: 1.6;
+    margin: 15px 0 0;
+    font-size: 10px;
+  }
+
+  .console-panel {
+    margin-top: 18px;
+  }
+
+  .clear-button {
+    background: transparent;
+    border: none;
+    color: #777;
+  }
+
+  .console {
+    height: 180px;
+    overflow-y: auto;
+    padding-top: 12px;
+    background: #111;
+    color: #ddd;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    line-height: 1.7;
+    padding: 14px;
+    margin-top: 16px;
+  }
+
+  .console p {
+    margin: 0 0 5px;
+    overflow-wrap: anywhere;
+  }
+
+  .log-muted {
+    color: #858585;
+  }
+
+  .log-success {
+    color: #76CE91;
+  }
+
+  .log-error {
+    color: #FF8069;
+  }
+
+  footer {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 75px;
+    padding: 24px 0;
+    border-top: 1px solid var(--ink);
+  }
+
+  @media (max-width: 750px) {
+    .workspace {
+      grid-template-columns: 1fr;
+    }
+
+    .page-heading {
+      padding: 60px 0 45px;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .panel,
+    .console-panel {
+      padding: 16px;
+    }
+
+    footer {
+      font-size: 9px;
+    }
+  }
+</style>

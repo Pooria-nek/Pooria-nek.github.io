@@ -2,26 +2,74 @@
 @import '@fontsource-variable/vazirmatn';
 @import '@fontsource-variable/jetbrains-mono';
 
-:root {
-  /* Colors */
-  --color-ink: #111111;
-  --color-paper: #F5F3EE;
-  --color-signal: #FF5A36;
-  --color-steel: #858585;
 
-  /* Typography */
+:root {
+  /* Light theme */
+  color-scheme: light;
+
+  --color-ink: #171717;
+  --color-paper: #F4F2EC;
+  --color-signal: #C8FF00;
+  --color-steel: #858585;
+  --color-orange: #E85D3F;
+  --color-border: #D8D5CC;
+
+  --color-background: var(--color-background);
+  --color-surface: #FFFFFF;
+  --color-text: var(--color-ink);
+  --color-muted: var(--color-steel);
+
   --font-en: 'Space Grotesk Variable', sans-serif;
   --font-fa: 'Vazirmatn Variable', sans-serif;
   --font-mono: 'JetBrains Mono Variable', monospace;
 
-  /* Layout */
   --container-width: 1440px;
   --page-padding: 32px;
 
-  /* Borders */
-  --border-color: var(--color-ink);
+  --border-color: var(--color-border);
   --border-width: 1px;
 }
+
+/* Explicit dark theme */
+html[data-theme='dark'] {
+  color-scheme: dark;
+
+  --color-ink: #F4F2EC;
+  --color-paper: #171817;
+  --color-signal: #C8FF00;
+  --color-steel: #A5A49D;
+  --color-orange: #FF795C;
+  --color-border: #393A36;
+
+  --color-background: var(--color-background);
+  --color-surface: #242522;
+  --color-text: var(--color-ink);
+  --color-muted: var(--color-steel);
+
+  --border-color: var(--color-border);
+}
+
+/* Follow operating system when no theme is explicitly selected */
+@media (prefers-color-scheme: dark) {
+  html:not([data-theme='light']):not([data-theme='dark']) {
+    color-scheme: dark;
+
+    --color-ink: #F4F2EC;
+    --color-paper: #171817;
+    --color-signal: #C8FF00;
+    --color-steel: #A5A49D;
+    --color-orange: #FF795C;
+    --color-border: #393A36;
+
+    --color-background: var(--color-background);
+    --color-surface: #242522;
+    --color-text: var(--color-ink);
+    --color-muted: var(--color-steel);
+
+    --border-color: var(--color-border);
+  }
+}
+
 
 * {
   box-sizing: border-box;
@@ -30,8 +78,8 @@
 html {
   margin: 0;
   min-height: 100%;
-  background: var(--color-paper);
-  color: var(--color-ink);
+  background: var(--color-background);
+  color: var(--color-text);
   font-family: var(--font-en);
   scroll-behavior: smooth;
 }
@@ -40,8 +88,8 @@ body {
   margin: 0;
   min-width: 320px;
   min-height: 100vh;
-  background: var(--color-paper);
-  color: var(--color-ink);
+  background: var(--color-background);
+  color: var(--color-text);
   font-family: inherit;
   -webkit-font-smoothing: antialiased;
 }
@@ -77,5 +125,27 @@ svg {
 
 ::selection {
   background: var(--color-signal);
-  color: var(--color-ink);
+  color: var(--color-text);
 }
+
+.theme-toggle {
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+
+  border: 1px solid var(--border-color);
+  border-radius: 0;
+  background: var(--color-surface);
+  color: var(--color-text);
+
+  font-size: 19px;
+  cursor: pointer;
+  transition: background 180ms ease, color 180ms ease;
+}
+
+.theme-toggle:hover {
+  background: var(--color-signal);
+  color: #171717;
+}
+
