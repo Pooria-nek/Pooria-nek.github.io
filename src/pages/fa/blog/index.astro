@@ -2,13 +2,31 @@
 import Layout from '../../../layouts/Layout.astro';
 import { getCollection } from 'astro:content';
 
-const posts = (await getCollection('blog', ({ data }) => data.language === 'fa' && !data.draft))
-  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+const allPosts = (await getCollection('blog', ({ data }) => data.language === 'fa' && !data.draft))
+  .sort((a, b) => {
+    if (a.data.series && b.data.series && a.data.series.name === b.data.series.name) {
+      return a.data.series.part - b.data.series.part;
+    }
+    return b.data.pubDate.valueOf() - a.data.pubDate.valueOf();
+  });
+
+const seriesMap = new Map();
+const standalone = [];
+
+for (const post of allPosts) {
+  if (post.data.series) {
+    const key = post.data.series.name;
+    if (!seriesMap.has(key)) seriesMap.set(key, []);
+    seriesMap.get(key).push(post);
+  } else {
+    standalone.push(post);
+  }
+}
 ---
 
 <Layout
   title="وبلاگ — پوریا نک"
-  description="مقالات، دیدگاه‌های فنی و ایده‌ها."
+  description="مقالات، دیدگاه‌های فنی و راهنماها."
   lang="fa"
 >
   <header class="header">
@@ -26,25 +44,58 @@ const posts = (await getCollection('blog', ({ data }) => data.language === 'fa' 
     <section class="intro">
       <p class="eyebrow">وبلاگ</p>
       <h1>مقالات<span>.</span></h1>
-      <p class="description">نوشته‌های فنی، یادداشت‌ها و راهنماها.</p>
+      <p class="description">نوشته‌های فنی، یادداشت‌ها و راهنماهای چندبخشی.</p>
     </section>
 
-    <section class="posts">
-      {posts.length === 0 ? (
-        <p>هنوز مقاله‌ای نیست.</p>
-      ) : (
-        posts.map((post) => (
-          <a class="post-card" href={`/blog/${post.id}/`}>
-            <div>
-              <span class="meta">{post.data.category} · {post.data.pubDate.toLocaleDateString('fa-IR')}</span>
-              <h2>{post.data.title}</h2>
-              <p>{post.data.description}</p>
+    {seriesMap.size > 0 && (
+      <section>
+        <h2 class="section-title">سری‌ها</h2>
+        {[...seriesMap.entries()].map(([name, posts]) => (
+          <div class="series">
+            <div class="series-header">
+              <h3>{name}</h3>
+              <span class="series-count">{posts.length} بخش</span>
             </div>
-            <span class="arrow">↖</span>
-          </a>
-        ))
-      )}
-    </section>
+            <div class="series-posts">
+              {posts.map((post) => (
+                <a class="post-card" href={`/blog/${post.id}/`}>
+                  <div>
+                    <span class="meta">
+                      بخش {post.data.series.part}
+                      {post.data.series.total && ` از ${post.data.series.total}`}
+                      · {post.data.pubDate.toLocaleDateString('fa-IR')}
+                    </span>
+                    <h2>{post.data.title}</h2>
+                    <p>{post.data.description}</p>
+                  </div>
+                  <span class="arrow">↖</span>
+                </a>
+              ))}
+            </div>
+          </div>
+        ))}
+      </section>
+    )}
+
+    {standalone.length > 0 && (
+      <section>
+        <h2 class="section-title">مقالات</h2>
+        <div class="posts">
+          {standalone.map((post) => (
+            <a class="post-card" href={`/blog/${post.id}/`}>
+              <div>
+                <span class="meta">{post.data.category} · {post.data.pubDate.toLocaleDateString('fa-IR')}</span>
+                <h2>{post.data.title}</h2>
+                <p>{post.data.description}</p>
+              </div>
+              <span class="arrow">↖</span>
+            </a>
+          ))}
+        </div>
+      </section>
+    )}
+
+    {allPosts.length === 0 && <p>هنوز مقاله‌ای نیست.</p>}
   </main>
 </Layout>
 
@@ -67,7 +118,22 @@ const posts = (await getCollection('blog', ({ data }) => data.language === 'fa' 
   h1 { margin: 12px 0 0; font-size: clamp(56px, 10vw, 120px); line-height: 1.05; }
   h1 span { color: var(--color-signal); }
   .description { max-width: 420px; margin-top: 20px; color: var(--color-muted); line-height: 1.8; }
-  .posts { display: flex; flex-direction: column; }
+  .section-title {
+    margin: 48px 0 16px;
+    font-size: 12px;
+    color: var(--color-muted);
+  }
+  .series { margin-bottom: 40px; }
+  .series-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--color-ink);
+  }
+  .series-header h3 { margin: 0; font-size: 22px; }
+  .series-count { font-size: 11px; color: var(--color-muted); }
+  .posts, .series-posts { display: flex; flex-direction: column; }
   .post-card {
     display: flex;
     justify-content: space-between;
