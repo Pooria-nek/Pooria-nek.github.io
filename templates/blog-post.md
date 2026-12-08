@@ -10,8 +10,8 @@ category: Guides      # e.g. Graphify, Firmware, Tools
 tags: [tag1, tag2]
 featured: false
 draft: true           # set to false when ready to publish
-# cover: /images/cover.jpg   # optional
-# updatedDate: 2026-12-08    # optional
+cover: /images/example-cover.jpg   # optional cover image (put files in public/images/)
+# updatedDate: 2026-12-08          # optional
 
 # For multi-part series (like the Graphify guide):
 # series:
@@ -30,6 +30,10 @@ draft: true           # set to false when ready to publish
 
 Short summary of the topic and why it matters.
 
+![Diagram or screenshot](/images/example-diagram.png)
+
+*Caption under the image (optional).*
+
 ---
 
 ## Prerequisites
@@ -46,6 +50,8 @@ Explanation and commands:
 ```bash
 # example command
 ```
+
+![Step illustration](/images/step-1.png)
 
 ---
 

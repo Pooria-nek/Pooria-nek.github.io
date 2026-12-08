@@ -35,6 +35,13 @@ const { Content } = await render(post);
       <h1>{post.data.title}</h1>
       <p class="description">{post.data.description}</p>
     </header>
+
+    {post.data.cover && (
+      <figure class="cover">
+        <img src={post.data.cover} alt="" />
+      </figure>
+    )}
+
     <div class="prose">
       <Content />
     </div>
@@ -56,7 +63,9 @@ const { Content } = await render(post);
   .post { max-width: 760px; margin: 0 auto; padding: 60px var(--page-padding) 100px; }
   .meta { font-family: var(--font-mono); font-size: 11px; color: var(--color-muted); }
   .post-header h1 { margin: 12px 0 16px; font-size: clamp(36px, 5vw, 56px); line-height: 1.1; letter-spacing: -0.04em; }
-  .description { font-size: 18px; color: var(--color-muted); margin-bottom: 40px; }
+  .description { font-size: 18px; color: var(--color-muted); margin-bottom: 32px; }
+  .cover { margin: 0 0 40px; }
+  .cover img { width: 100%; height: auto; display: block; }
   .prose :global(h2) { margin: 2.2em 0 0.6em; font-size: 1.6em; letter-spacing: -0.03em; }
   .prose :global(h3) { margin: 1.8em 0 0.5em; }
   .prose :global(p), .prose :global(li) { line-height: 1.7; }
@@ -65,4 +74,17 @@ const { Content } = await render(post);
   .prose :global(table) { width: 100%; border-collapse: collapse; margin: 1.5em 0; }
   .prose :global(th), .prose :global(td) { border: 1px solid var(--color-border); padding: 8px 12px; text-align: left; }
   .prose :global(a) { color: var(--color-signal); text-decoration: underline; }
+  .prose :global(img) {
+    max-width: 100%;
+    height: auto;
+    display: block;
+    margin: 1.5em 0;
+  }
+  .prose :global(figure) { margin: 1.5em 0; }
+  .prose :global(figcaption) {
+    font-size: 13px;
+    color: var(--color-muted);
+    text-align: center;
+    margin-top: 8px;
+  }
 </style>
