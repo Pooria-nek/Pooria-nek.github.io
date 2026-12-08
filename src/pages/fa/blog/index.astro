@@ -1,0 +1,84 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import { getCollection } from 'astro:content';
+
+const posts = (await getCollection('blog', ({ data }) => data.language === 'fa' && !data.draft))
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+---
+
+<Layout
+  title="وبلاگ — پوریا نک"
+  description="مقالات، دیدگاه‌های فنی و ایده‌ها."
+  lang="fa"
+>
+  <header class="header">
+    <a class="brand" href="/fa/">POORIA<span>NEK.</span></a>
+    <nav>
+      <a href="/fa/">← خانه</a>
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="تغییر تم رنگ">
+        <span id="theme-icon" aria-hidden="true">◐</span>
+      </button>
+      <a class="language" href="/blog/">EN ↗</a>
+    </nav>
+  </header>
+
+  <main class="blog-page">
+    <section class="intro">
+      <p class="eyebrow">وبلاگ</p>
+      <h1>مقالات<span>.</span></h1>
+      <p class="description">نوشته‌های فنی، یادداشت‌ها و راهنماها.</p>
+    </section>
+
+    <section class="posts">
+      {posts.length === 0 ? (
+        <p>هنوز مقاله‌ای نیست.</p>
+      ) : (
+        posts.map((post) => (
+          <a class="post-card" href={`/blog/${post.id}/`}>
+            <div>
+              <span class="meta">{post.data.category} · {post.data.pubDate.toLocaleDateString('fa-IR')}</span>
+              <h2>{post.data.title}</h2>
+              <p>{post.data.description}</p>
+            </div>
+            <span class="arrow">↖</span>
+          </a>
+        ))
+      )}
+    </section>
+  </main>
+</Layout>
+
+<style>
+  .header {
+    min-height: 76px;
+    padding: 0 var(--page-padding);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--color-ink);
+  }
+  .brand { direction: ltr; font-family: var(--font-en); font-size: 21px; font-weight: 700; letter-spacing: -1.5px; }
+  .brand span { color: var(--color-signal); }
+  nav { display: flex; align-items: center; gap: 24px; font-size: 13px; font-weight: 600; }
+  .language { direction: ltr; padding: 9px 13px; border: 1px solid var(--color-ink); }
+  .blog-page { padding: 0 var(--page-padding) 80px; }
+  .intro { padding: 80px 0 40px; }
+  .eyebrow { font-size: 11px; }
+  h1 { margin: 12px 0 0; font-size: clamp(56px, 10vw, 120px); line-height: 1.05; }
+  h1 span { color: var(--color-signal); }
+  .description { max-width: 420px; margin-top: 20px; color: var(--color-muted); line-height: 1.8; }
+  .posts { display: flex; flex-direction: column; }
+  .post-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 28px 0;
+    border-bottom: 1px solid var(--color-ink);
+    transition: padding 180ms ease;
+  }
+  .post-card:hover { padding-inline: 12px; background: color-mix(in srgb, var(--color-signal) 12%, transparent); }
+  .meta { font-size: 11px; color: var(--color-muted); }
+  .post-card h2 { margin: 6px 0 8px; font-size: clamp(24px, 3vw, 36px); }
+  .post-card p { margin: 0; color: var(--color-muted); max-width: 560px; }
+  .arrow { font-size: 28px; }
+</style>

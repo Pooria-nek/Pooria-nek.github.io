@@ -1,0 +1,68 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { getCollection, render } from 'astro:content';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('blog');
+  return posts.map((post) => ({
+    params: { id: post.id },
+    props: { post },
+  }));
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+---
+
+<Layout
+  title={`${post.data.title} — Pooria Nek`}
+  description={post.data.description}
+  lang={post.data.language}
+>
+  <header class="header">
+    <a class="brand" href="/">POORIA<span>NEK.</span></a>
+    <nav>
+      <a href="/blog/">← BLOG</a>
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Change color theme">
+        <span id="theme-icon" aria-hidden="true">◐</span>
+      </button>
+    </nav>
+  </header>
+
+  <article class="post">
+    <header class="post-header">
+      <p class="meta">{post.data.category} · {post.data.pubDate.toLocaleDateString('en-GB')}</p>
+      <h1>{post.data.title}</h1>
+      <p class="description">{post.data.description}</p>
+    </header>
+    <div class="prose">
+      <Content />
+    </div>
+  </article>
+</Layout>
+
+<style>
+  .header {
+    min-height: 76px;
+    padding: 0 var(--page-padding);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--color-ink);
+  }
+  .brand { font-size: 21px; font-weight: 700; letter-spacing: -1.5px; }
+  .brand span { color: var(--color-signal); }
+  nav { display: flex; align-items: center; gap: 24px; font-size: 13px; font-weight: 600; }
+  .post { max-width: 760px; margin: 0 auto; padding: 60px var(--page-padding) 100px; }
+  .meta { font-family: var(--font-mono); font-size: 11px; color: var(--color-muted); }
+  .post-header h1 { margin: 12px 0 16px; font-size: clamp(36px, 5vw, 56px); line-height: 1.1; letter-spacing: -0.04em; }
+  .description { font-size: 18px; color: var(--color-muted); margin-bottom: 40px; }
+  .prose :global(h2) { margin: 2.2em 0 0.6em; font-size: 1.6em; letter-spacing: -0.03em; }
+  .prose :global(h3) { margin: 1.8em 0 0.5em; }
+  .prose :global(p), .prose :global(li) { line-height: 1.7; }
+  .prose :global(pre) { background: #111; color: #ddd; padding: 16px; overflow-x: auto; font-size: 13px; }
+  .prose :global(code) { font-family: var(--font-mono); }
+  .prose :global(table) { width: 100%; border-collapse: collapse; margin: 1.5em 0; }
+  .prose :global(th), .prose :global(td) { border: 1px solid var(--color-border); padding: 8px 12px; text-align: left; }
+  .prose :global(a) { color: var(--color-signal); text-decoration: underline; }
+</style>
